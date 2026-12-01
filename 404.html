@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <title>Redirecting...</title>
     <script>
-      window.location.href = "/definic-intelligence-engine" + window.location.pathname + window.location.search;
+      var base = "/definic-intelligence-engine";
+      var path = window.location.pathname;
+      // Strip the base from the path if present, then prepend it
+      if (path.indexOf(base) === 0) {
+        path = path.substring(base.length);
+      }
+      // If path is empty or just "/", redirect to base
+      if (!path || path === "/") {
+        path = "";
+      }
+      window.location.href = base + path + window.location.search;
     </script>
   </head>
   <body>
