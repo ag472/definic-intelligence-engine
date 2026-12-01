@@ -4,12 +4,11 @@
     <meta charset="UTF-8" />
     <title>Redirecting...</title>
     <script>
-      var base = "/definic-intelligence-engine";
-      var path = window.location.pathname;
-      if (path.indexOf(base) === 0) {
-        path = path.substring(base.length) || "";
-      }
-      window.location.href = base + path + window.location.search;
+      // GitHub Pages serves this 404.html for any path that doesn't match a file.
+      // For a React Router SPA with basename /definic-intelligence-engine,
+      // client-side routes have no matching file, so they trigger this 404.
+      // Redirect to the app root so React Router can handle routing client-side.
+      window.location.href = "/definic-intelligence-engine/";
     </script>
   </head>
   <body>
