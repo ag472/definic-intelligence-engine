@@ -6,18 +6,13 @@
     <script>
       var base = "/definic-intelligence-engine";
       var path = window.location.pathname;
-      // Strip the base from the path if present, then prepend it
       if (path.indexOf(base) === 0) {
-        path = path.substring(base.length);
-      }
-      // If path is empty or just "/", redirect to base
-      if (!path || path === "/") {
-        path = "";
+        path = path.substring(base.length) || "";
       }
       window.location.href = base + path + window.location.search;
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div>Redirecting to the application...</div>
   </body>
 </html>
